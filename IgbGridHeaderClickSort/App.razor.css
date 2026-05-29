@@ -1,0 +1,7 @@
+::deep igx-grid-header:not(.igx-grid-th--sorted) .sort-icon {
+    visibility: hidden;
+    color: transparent;
+}
+::deep igx-grid-header .sort-icon {
+    pointer-events: none;
+}

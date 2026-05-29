@@ -1,0 +1,36 @@
+@page "/"
+@using Microsoft.AspNetCore.Components.Web
+@namespace IgbGridHeaderClickSort.Pages
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="~/" />
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="css/blazor-ui.css" asp-append-version="true" />
+    <link rel="stylesheet" href="_content/IgniteUI.Blazor/themes/light/bootstrap.css" asp-append-version="true" />
+    <link rel="stylesheet" href="_content/IgniteUI.Blazor/themes/grid/light/bootstrap.css" asp-append-version="true" /> 
+    <link rel="stylesheet" href="IgbGridHeaderClickSort.styles.css" asp-append-version="true" />
+    <component type="typeof(HeadOutlet)" render-mode="ServerPrerendered" />
+</head>
+<body class="ig-typography ig-scrollbar">
+    <component type="typeof(App)" render-mode="ServerPrerendered" />
+
+    <div id="blazor-error-ui">
+        <environment include="Staging,Production">
+            An error has occurred. This application may no longer respond until reloaded.
+        </environment>
+        <environment include="Development">
+            An unhandled exception has occurred. See browser dev tools for details.
+        </environment>
+        <a href="" class="reload">Reload</a>
+        <a class="dismiss">🗙</a>
+    </div>
+
+    <script src="_content/IgniteUI.Blazor/app.bundle.js"></script>
+    <script src="_framework/blazor.server.js"></script>
+</body>
+</html>

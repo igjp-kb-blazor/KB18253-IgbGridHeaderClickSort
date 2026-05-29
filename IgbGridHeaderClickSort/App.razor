@@ -1,0 +1,61 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JSRuntime
+
+<div id="gridContainer">
+    <IgbGrid Data="data"
+             Id="myGrid1"
+             Height="600px"
+             PrimaryKey="@nameof(RowData.Id)"
+             AutoGenerate="false" FilterMode="FilterMode.ExcelStyleFilter" AllowFiltering="true">
+        <IgbColumn Field="@nameof(RowData.Id)" Header="Id" Sortable="true"></IgbColumn>
+        <IgbColumn Field="@nameof(RowData.TestName)" Header="Name" Sortable="true"></IgbColumn>
+        <IgbColumn Field="@nameof(RowData.TestNum)" Header="Num" Sortable="true"></IgbColumn>
+    </IgbGrid>
+</div>
+
+@code {
+    private List<RowData>? data;
+    private IJSObjectReference? _module;
+
+    protected override void OnInitialized()
+    {
+        string[] firstNames = { "Alice", "Bob", "Charlie", "Diana" };
+        string[] lastNames = { "Smith", "Johnson", "Williams", "Brown" };
+        var random = new Random();
+
+        List<RowData> tempData = new();
+        for (int i = 0; i < 20; i++)
+        {
+            string firstName = firstNames[random.Next(0, firstNames.Length)];
+            string lastName = lastNames[random.Next(0, lastNames.Length)];
+            tempData.Add(new() { Id = "test" + i, TestName = firstName + " " + lastName, TestNum = random.Next(0, 100) });
+        }
+
+        data = tempData;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            // JavaScript.js モジュールをインポートする
+            _module = await JSRuntime.InvokeAsync<IJSObjectReference>("import", "./JavaScript.js");
+            // gridContainer にヘッダークリック時のソートイベントをアタッチする
+            await _module.InvokeVoidAsync("attachSortOnHeaderClick", "gridContainer");
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_module is not null)
+        {
+            try
+            {
+                await _module.DisposeAsync();
+            }
+            catch (JSDisconnectedException)
+            {
+            }
+        }
+    }
+}
